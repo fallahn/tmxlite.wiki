@@ -4,7 +4,8 @@ Below is a brief overview of getting started with the tmxlite library
 ###### Building
 To build tmxlite first install cmake, then execute the cmakelists.txt included in the tmxlite sub directory. On linux and macOS it would look something like:
 
-    cmake
+    cd tmxlite && mkdir build && cd build
+    cmake ..
     sudo make install
 
 The cmake variable `TMXLITE_STATIC_LIB` can be set to `TRUE` to build tmxlite as a static library. The cmake file can also be used to generate projects for IDEs such as code::blocks or Visual Studio, although there is a Visual Studio 2017 solution included in the repository, which also has a project for building tmxlite on android, as well as Windows. Arch users can also find tmxlite in the AUR. Alternatively the source files in the repository can simply be added to an existing project - all dependencies are included and no special defines are required.
@@ -25,8 +26,8 @@ The tmxlite library is designed to load and parse the *.tmx xml schema used by T
             {
                 if(layer->getType() == tmx::Layer::Object)
                 {
-                    const auto* objectLayer = dynamic_cast<tmx::ObjectLayer*>(layer.get());
-                    const auto& objects = objectLayer->getObjects();
+                    const auto& objectLayer = layer->getLayerAs<tmx::ObjectGroup>();
+                    const auto& objects = objectLayer.getObjects();
                     for(const auto& object : objects)
                     {
                         //do stuff with object properties
@@ -34,18 +35,21 @@ The tmxlite library is designed to load and parse the *.tmx xml schema used by T
                 }
                 else if(layer->getType() == tmx::Layer::Tile)
                 {
-                    const auto* tileLayer = dynamic_cast<tmx::TilLayer*>(layer.get());
+                    const auto& tileLayer = layer->getLayerAs<tmx::TileLayer>();
                     //read out tile layer properties etc...
                 }
             }
 
             const auto& tilesets = map.getTileSets();
-            //read out tile set properties, load textures etc...
+            for(const auto& tileset : tilesets)
+            {
+                //read out tile set properties, load textures etc...
+            }
         }
 
         return 0;
     }
 
-Note that `tmx::Map` objects are generally not designed to be kept around, rather they are used to load and read map file data into a format which can be easily processed, before being disposed. Layers are returned as a vector or pointers to base class - their concrete type can be found with `getType()` and the pointer cast to the correct type as needed. The interface for this may change slightly in the future, to avoid ugly casts.
+Note that `tmx::Map` objects are generally not designed to be kept around, rather they are used to load and read map file data into a format which can be easily processed, before being disposed. Layers are returned as a vector of pointers to base class - their concrete type can be found with `getType()` and a reference gained by calling the templated function `Layer::getLayerAs<T>()` with the correct type. The [parse test](https://github.com/fallahn/tmxlite/tree/master/ParseTest) directory contains a more detailed example.
 
 Full API documentation for all the classes can be found online [here](https://codedocs.xyz/fallahn/tmxlite/) or generated using doxygen via the configuration file in the tmxlite/documentation/ directory of the repository.
