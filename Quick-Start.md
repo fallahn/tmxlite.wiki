@@ -24,7 +24,7 @@ The tmxlite library is designed to load and parse the *.tmx xml schema used by T
             const auto& layers = map.getLayers();
             for(const auto& layer : layers)
             {
-                if(layer->getType() == tmx::Layer::Object)
+                if(layer->getType() == tmx::Layer::Type::Object)
                 {
                     const auto& objectLayer = layer->getLayerAs<tmx::ObjectGroup>();
                     const auto& objects = objectLayer.getObjects();
@@ -33,14 +33,14 @@ The tmxlite library is designed to load and parse the *.tmx xml schema used by T
                         //do stuff with object properties
                     }
                 }
-                else if(layer->getType() == tmx::Layer::Tile)
+                else if(layer->getType() == tmx::Layer::Type::Tile)
                 {
                     const auto& tileLayer = layer->getLayerAs<tmx::TileLayer>();
                     //read out tile layer properties etc...
                 }
             }
 
-            const auto& tilesets = map.getTileSets();
+            const auto& tilesets = map.getTilesets();
             for(const auto& tileset : tilesets)
             {
                 //read out tile set properties, load textures etc...
