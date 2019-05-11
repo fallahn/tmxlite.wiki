@@ -2,6 +2,12 @@ Here are a few projects (mostly games) which use tmxlite in one way or another.
 
 Got a project which uses it? I'd love to know!
 
+#### Drone Drop
+An 8-bit Amstrad CPC inspired action game, built as an [OSGC](https://github.com/fallahn/osgc) plugin  
+[![Drone Drop](http://djfallen.com/images/xy/dd_wiki.png)](https://www.youtube.com/watch?v=JpYJ7ScvL4A)  
+
+[Source](https://github.com/fallahn/osgc/tree/master/shooter) [Binaries](https://fallahn.itch.io/osgc-open-source-game-collection)
+
 #### Mow Problem
 Modern remake of [Robo Mower](https://github.com/fallahn/RoboMower). Use block style programming to guide your lawn mower around
 a variety of intricate gardens  
