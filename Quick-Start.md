@@ -15,6 +15,8 @@ The tmxlite library is designed to load and parse the *.tmx xml schema used by T
 
     #include <tmxlite/Map.hpp>
     #include <tmxlite/Layer.hpp>
+    #include <tmxlite/TileLayer.hpp>
+    #include <tmxlite/ObjectGroup.hpp>
 
     int main()
     {
