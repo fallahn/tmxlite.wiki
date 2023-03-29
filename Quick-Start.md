@@ -10,6 +10,8 @@ To build tmxlite first install cmake, then execute the cmakelists.txt included i
 
 The cmake variable `TMXLITE_STATIC_LIB` can be set to `TRUE` to build tmxlite as a static library. The cmake file can also be used to generate projects for IDEs such as code::blocks or Visual Studio, although there is a Visual Studio 2017 solution included in the repository, which also has a project for building tmxlite on android, as well as Windows. Arch users can also find tmxlite in the AUR. Alternatively the source files in the repository can simply be added to an existing project - all dependencies are included and no special defines are required.
 
+Since v1.4.0 you can optionally link to external pugixml and zlib libraries, instead of the included source. This allows you to choose your own version of the dependencies, as well as adding gzip compressed map support when using zlib. To enable this set the option `USE_EXTLIBS` to `TRUE` when configuring CMake or meson.
+
 ###### Usage
 The tmxlite library is designed to load and parse the *.tmx xml schema used by Tiled. It supports *most* features, but not all, such as wang tile sets. Support may or may not be added in the future, and community contributions are welcome via Github. The library is not meant as any kind of map renderer - it merely creates a series of C++ objects which mirror the xml nodes as logically as possible. There are examples of rendering with SFML and OpenGL/SDL included in the repository but please bear in mind these are only examples to get started and will not necessarily render any or all maps as-is. To get started and load a map, then read its layer properties and tile sets one would do something like:
 
